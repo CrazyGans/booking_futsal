@@ -1,0 +1,58 @@
+[
+  {
+    "id": "court-1",
+    "nama": "Lapangan 1 - Arena Sintetis FIFA",
+    "jenis_lantai": "Rumput Sintetis",
+    "ukuran": "25 × 15 m",
+    "fasilitas": ["Rumput FIFA", "AC", "Tribun penonton"],
+    "harga_siang": 150000,
+    "harga_malam": 200000,
+    "gambar": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=960&q=80",
+    "booked_slots": {
+      "2026-12-13": ["10:00", "19:00", "21:00"],
+      "2026-12-14": ["18:00", "20:00"]
+    }
+  },
+  {
+    "id": "court-2",
+    "nama": "Lapangan 2 - Vinyl Pro Court",
+    "jenis_lantai": "Vinyl",
+    "ukuran": "25 × 16 m",
+    "fasilitas": ["Lantai vinyl premium", "Ruang ganti", "Shower"],
+    "harga_siang": 130000,
+    "harga_malam": 180000,
+    "gambar": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=960&q=80",
+    "booked_slots": {
+      "2026-12-13": ["09:00", "17:00", "20:00"],
+      "2026-12-15": ["19:00", "22:00"]
+    }
+  },
+  {
+    "id": "court-3",
+    "nama": "Lapangan 3 - Interlock Indoor",
+    "jenis_lantai": "Interlock",
+    "ukuran": "24 × 15 m",
+    "fasilitas": ["Lantai interlock", "Indoor", "Parkir luas"],
+    "harga_siang": 120000,
+    "harga_malam": 165000,
+    "gambar": "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=960&q=80",
+    "booked_slots": {
+      "2026-12-13": ["11:00", "18:00", "22:00"],
+      "2026-12-16": ["20:00"]
+    }
+  },
+  {
+    "id": "court-4",
+    "nama": "Lapangan 4 - Green Turf Arena",
+    "jenis_lantai": "Rumput Sintetis",
+    "ukuran": "26 × 16 m",
+    "fasilitas": ["Rumput sintetis premium", "Kantin", "Parkir luas"],
+    "harga_siang": 145000,
+    "harga_malam": 190000,
+    "gambar": "https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=960&q=80",
+    "booked_slots": {
+      "2026-12-13": ["08:00", "16:00", "23:00"],
+      "2026-12-17": ["18:00", "21:00"]
+    }
+  }
+]

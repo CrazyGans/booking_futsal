@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0F172A">
+    <meta name="description" content="Pilih lapangan dan jadwal futsal favoritmu di Arena Futsal.">
+    <title>Kickoff Arena — Booking Futsal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar page-shell" aria-label="Navigasi utama">
+        <a class="brand" href="#" aria-label="Kickoff Arena, beranda">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span class="brand-copy">
+            <span class="brand-name">KICKOFF<span>ARENA</span></span>
+            <span class="brand-caption">FUTSAL CENTER</span>
+          </span>
+        </a>
+        <button class="history-button" type="button" aria-controls="history-modal" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="M3.5 12a8.5 8.5 0 1 0 2.49-6.01L3.5 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3.5 4.5v4h4M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Riwayat Booking</span>
+          <span class="history-count" aria-label="0 reservasi">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero page-shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> SAATNYA MAIN</p>
+          <h1 id="hero-title">Pilih lapangan.<br><span>Gaskeun tanding.</span></h1>
+          <p class="hero-description">Jadwalkan pertandinganmu, ajak tim, dan nikmati permainan terbaik di lapangan pilihanmu.</p>
+        </div>
+        <div class="hero-decoration" aria-hidden="true">
+          <div class="court-lines"><span></span><i></i></div>
+          <span class="hero-ball">⚽</span>
+          <span class="hero-tag">PLAY<br>YOUR<br>GAME</span>
+        </div>
+      </section>
+
+      <section class="booking-layout page-shell" aria-label="Pilih lapangan dan jadwal">
+        <div class="booking-main">
+          <div class="filter-panel">
+            <div class="filter-heading">
+              <div>
+                <p class="section-kicker">CARI WAKTUMU</p>
+                <h2>Pilih jadwal main</h2>
+              </div>
+              <label class="date-field" for="booking-date">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <input type="date" id="booking-date" name="booking-date" aria-label="Tanggal main">
+              </label>
+            </div>
+            <div class="surface-filters" role="group" aria-label="Filter jenis lantai">
+              <button class="filter-chip is-active" type="button" aria-pressed="true">Semua</button>
+              <button class="filter-chip" type="button" aria-pressed="false">Rumput Sintetis</button>
+              <button class="filter-chip" type="button" aria-pressed="false">Vinyl</button>
+              <button class="filter-chip" type="button" aria-pressed="false">Interlock</button>
+            </div>
+          </div>
+
+          <div class="availability-bar">
+            <div>
+              <h2>Lapangan tersedia</h2>
+              <p>Pilih slot waktu yang cocok untuk timmu</p>
+            </div>
+            <div class="slot-legend" aria-label="Keterangan status slot">
+              <span><i class="legend-dot available-dot"></i>Tersedia</span>
+              <span><i class="legend-dot booked-dot"></i>Terisi</span>
+            </div>
+          </div>
+
+          <div id="courts-container" class="courts-grid" aria-live="polite" aria-busy="false">
+            <!-- Kartu lapangan dan slot jam akan dimuat melalui AJAX. -->
+            <div class="empty-state">
+              <span class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="6" y="9" width="36" height="30" rx="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M24 9v30M6 24h9a9 9 0 0 0 0-15M42 24h-9a9 9 0 0 1 0 15" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="24" cy="24" r="4" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </span>
+              <h3>Lapangan segera hadir</h3>
+              <p>Pilih tanggal untuk melihat lapangan dan slot waktu yang tersedia.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside id="booking-summary" class="summary-card" aria-labelledby="summary-title">
+          <div class="summary-heading">
+            <div>
+              <p class="section-kicker">RINGKASAN</p>
+              <h2 id="summary-title">Booking kamu</h2>
+            </div>
+            <span class="summary-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v14l-3.5-2-3 2-3-2-3 2-3.5-2v-12A1.5 1.5 0 0 1 5 4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="summary-empty">
+            <span class="summary-empty-icon" aria-hidden="true">＋</span>
+            <p>Belum ada jadwal dipilih.<br>Pilih slot lapangan untuk mulai booking.</p>
+          </div>
+          <dl class="summary-details">
+            <div>
+              <dt>Lapangan</dt>
+              <dd id="summary-court">Belum dipilih</dd>
+            </div>
+            <div>
+              <dt>Jam main</dt>
+              <dd id="summary-time">Belum dipilih</dd>
+            </div>
+          </dl>
+          <div class="summary-total">
+            <span>Total biaya</span>
+            <strong id="summary-total">Rp0</strong>
+          </div>
+          <button class="primary-button" id="open-booking-modal" type="button" aria-controls="booking-modal" aria-haspopup="dialog" disabled>
+            Lanjut isi data
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="secure-note">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="M5 8V5.8a5 5 0 0 1 10 0V8m-10 0h10a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 15 17H5a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 5 8Z" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="10" cy="12.5" r="1" fill="currentColor"/>
+            </svg>
+            Gunakan data demo saat mencoba checkout
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell">
+      <span>© 2025 Kickoff Arena</span>
+      <span>MAIN BARENG, MENANG BARENG.</span>
+    </footer>
+
+    <section class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="section-kicker">SATU LANGKAH LAGI</p>
+            <h2 id="booking-modal-title">Data pemesan</h2>
+          </div>
+          <button class="icon-button modal-close" type="button" aria-label="Tutup modal">×</button>
+        </div>
+        <form class="booking-form">
+          <label class="form-field">
+            <span>Nama Pemesan</span>
+            <input type="text" name="customer-name" placeholder="Masukkan nama lengkap" autocomplete="name" required>
+          </label>
+          <label class="form-field">
+            <span>Nama Tim</span>
+            <input type="text" name="team-name" placeholder="Contoh: Garuda FC" required>
+          </label>
+          <label class="form-field">
+            <span>No. WhatsApp</span>
+            <input type="tel" name="whatsapp" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel" required>
+          </label>
+          <label class="form-field">
+            <span>Metode Pembayaran</span>
+            <select name="payment-method" required>
+              <option value="" selected disabled>Pilih metode pembayaran</option>
+              <option value="dp_50">DP 50%</option>
+              <option value="lunas">Lunas</option>
+            </select>
+          </label>
+          <label class="consent-field">
+            <input type="checkbox" name="demo-consent" required>
+            <span>Saya setuju data booking pada formulir ini dikirim ke JSONPlaceholder untuk simulasi checkout.</span>
+          </label>
+          <p class="form-notice" id="booking-form-message" role="status" aria-live="polite">
+            Simulasi checkout mengirim data nama, tim, WhatsApp, jadwal, dan pembayaran ke layanan demo pihak ketiga.
+          </p>
+          <button class="primary-button booking-submit" type="submit">
+            <span class="button-label">Konfirmasi Booking</span>
+            <span class="loading-spinner" aria-hidden="true" hidden></span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="modal-backdrop" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-modal-title" hidden>
+      <div class="modal-card history-modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="section-kicker">PESANANMU</p>
+            <h2 id="history-modal-title">Riwayat Booking</h2>
+          </div>
+          <button class="icon-button modal-close" type="button" aria-label="Tutup modal">×</button>
+        </div>
+        <div class="history-content" id="history-list" aria-live="polite">
+          <span class="history-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M12 8h19l7 7v25H12a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M30 8v8h8M17 24h16M17 30h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h3>Belum ada booking</h3>
+          <p>E-Ticket dan detail pesananmu akan tampil di sini setelah booking berhasil.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="modal-backdrop" id="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title" hidden>
+      <div class="modal-card ticket-modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="section-kicker">BUKTI PEMESANAN</p>
+            <h2 id="ticket-modal-title">E-Ticket Booking</h2>
+          </div>
+          <button class="icon-button modal-close" type="button" aria-label="Tutup modal">×</button>
+        </div>
+        <div class="ticket-content">
+          <div class="ticket-code">
+            <span>KODE BOOKING</span>
+            <strong id="ticket-code">FTS-000000</strong>
+          </div>
+          <dl class="ticket-details">
+            <div><dt>Nama Pemesan</dt><dd id="ticket-customer"></dd></div>
+            <div><dt>Nama Tim</dt><dd id="ticket-team"></dd></div>
+            <div><dt>Lapangan</dt><dd id="ticket-court"></dd></div>
+            <div><dt>Tanggal</dt><dd id="ticket-date"></dd></div>
+            <div><dt>Jam Main</dt><dd id="ticket-time"></dd></div>
+            <div><dt>Pembayaran</dt><dd id="ticket-payment"></dd></div>
+            <div><dt>Total Sewa</dt><dd id="ticket-total"></dd></div>
+            <div><dt>Tagihan Saat Ini</dt><dd id="ticket-due"></dd></div>
+          </dl>
+          <p class="ticket-note">Simpan kode booking ini sebagai bukti reservasi.</p>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
